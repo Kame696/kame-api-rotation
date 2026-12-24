@@ -1,56 +1,53 @@
 <div align="center">
 
-<img src="assets/kame-cover.png" alt="KAME — Key-Aware Management Engine, free API key rotation for AI agents" width="340" />
+<img src="assets/kame-cover.png" alt="KAME: API key rotation for AI agents" width="220" />
 
-# 🐢⚡ KAME — the best free API key rotation for AI agents
+# 🐢⚡ KAME: your AI agent keeps answering when a key hits its limit
 
-### Join the quota of many API keys, projects and accounts into one — and never let a 429 stop your agent again.
+### Give it several API keys and models. When one is refused or slow, it uses another, by itself.
 
-[![Agent Zero port](https://img.shields.io/github/stars/Kame696/kame-api-rotation-for-agent-zero?label=Agent%20Zero%20port&style=social)](https://github.com/Kame696/kame-api-rotation-for-agent-zero)
 [![Hermes port](https://img.shields.io/github/stars/Kame696/kame-api-rotation-for-hermes?label=Hermes%20port&style=social)](https://github.com/Kame696/kame-api-rotation-for-hermes)
-[![Version](https://img.shields.io/badge/both_ports-1.9.1.5-blue.svg)](#-pick-your-agent)
-[![Free](https://img.shields.io/badge/price-free_forever-brightgreen.svg)](#-faq)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](#-license)
+[![Agent Zero port](https://img.shields.io/github/stars/Kame696/kame-api-rotation-for-agent-zero?label=Agent%20Zero%20port&style=social)](https://github.com/Kame696/kame-api-rotation-for-agent-zero)
+[![Version](https://img.shields.io/badge/both_ports-1.9.1.6-blue.svg)](#pick)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](#license)
 
-**Free · MIT · no proxy · no account · no telemetry · works with any provider**
+**Free · runs inside your agent · no proxy · no account · no telemetry**
 
-**[🚪 Install](#-pick-your-agent) · [⚡ How fast](#-how-fast-is-it) · [🔬 How it works](#-how-it-works) · [❓ FAQ](#-faq)**
+**[I use Hermes →](https://github.com/Kame696/kame-api-rotation-for-hermes)** · **[I use Agent Zero →](https://github.com/Kame696/kame-api-rotation-for-agent-zero)**
 
 </div>
 
 ---
 
-## 🤔 What is KAME, in 20 seconds?
+| Today | With KAME |
+|---|---|
+| The agent stops on a rate limit (`429`, quota) | It moves to your next key |
+| A slow or overloaded model leaves you waiting | Your next model is asked too; the first answer wins |
+| One refusal, and you read error messages | It reads the error and decides: wait, another key, or another model |
 
-You have several API keys — one Gemini free-tier key per Google project, keys on OpenRouter,
-Groq, NVIDIA, Mistral, OpenAI, Anthropic… Your AI agent uses **one** of them. When it hits
-`429 Too Many Requests`, `RESOURCE_EXHAUSTED`, a daily quota or an "overloaded" provider,
-**your agent stops** — while every other key sits there unused.
+<p align="center"><img src="assets/hermes-page.png" alt="KAME in Hermes: one ring per model, one slice per key, in the order the models are asked" width="90%" /></p>
 
-**KAME turns all your keys and models into one big pool.** Your agent keeps working, faster,
-on more quota than any single key has.
+<sub>The same page in both agents. Sample data: keys never appear on it.</sub>
 
-### Two jobs in one plugin — most key rotators only do the first
+**Is it for you?**
 
-<table>
-<tr>
-<td width="50%" valign="top">
+- ✅ Free keys that hit limits (on Gemini, each project has its own quota).
+- ✅ One key that sometimes stalls: it gets a second try.
+- ✅ Several providers: your model leads, your list follows.
+- ➖ Not needed with one paid key that never hits a limit and no second model.
 
-### 🔁 Rotation — more quota
-All your keys, projects and accounts become **one pool** (14 Gemini projects = 14× the free quota). A `429`, a daily quota or a dead key moves the call to the **next healthy key at once**, and the refused key rests **exactly as long as the provider says**.
+<a id="agents"></a>
+## 🤖 Made for you, and for your agent
 
-</td>
-<td width="50%" valign="top">
+Your agent is a user of KAME too:
 
-### ⚡ Racing — less waiting
-A reply that is **late**, **stops mid-thought** or **goes silent half-way** is sent again to another key or your **next model**. The first to answer is shown, the rest is cut. Extra requests only when a reply is stuck.
+- **It knows its own state.** Each message brings it one short line: how many keys are free, which models are overloaded, how long the last reply took. About 100 tokens, never a key; `KAME_NO_AGENT_LINE=1` turns it off.
+- **It can look closer.** A read-only tool, `kame_state`, tells it which model gave each answer and which tools were used.
+- **You can just ask:** "how are my keys?"
 
-</td>
-</tr>
-</table>
+An agent that is setting this up for someone finds the short version in [`llms.txt`](llms.txt).
 
-Also: 🔀 **your model leads** — every reply starts on the model you picked; your fallback list takes over only when it is busy, spent or slow · 🧠 **reads every error** — 82 providers learned from their own docs · 👀 **you see everything** — which model answered each reply, and how long it took.
-
+<a id="pick"></a>
 ## 🚪 Pick your agent
 
 <table>
@@ -87,19 +84,18 @@ Restart Hermes once. Then, where your provider's key already is (the Hermes dash
 </tr>
 </table>
 
-Both ports ship **1.9.1.5** and share one decision core (the same file in both), with one set of rules, defaults and timings.
+Both ports ship **1.9.1.6** and share one decision core (the same file in both), with one set of rules, defaults and timings.
 
-## ⚡ How fast is it?
+## ⚡ Does it make a difference?
 
-Measured live, on the author's own Gemini free-tier keys (four models × 14 keys), November 2026:
+Measured on 2026-12-24 in slow hours of Google, on free Gemini keys, 12 chats a version, on one PC. Average wait for the model at each step:
 
-| Situation | What happens |
-|---|---|
-| Your two best models overloaded (503) | the next model answers: first sign of work **2.7 s** median, none over 20 s |
-| A 503 storm, the agent alone | no answer in 200 s; **with KAME, 14–20 s** |
-| A model stops mid-thought | asked again on another key, then on your next model or provider |
-| An answer goes silent half-way | continued after 45 s, where it could sit for minutes before |
-| A key out of quota | the next key or model at once |
+| | KAME 1.9.1.5 | KAME 1.9.1.6 | Longest wait |
+|---|---|---|---|
+| Hermes | 39.0 s | **13.6 s** | 148 → 30 s |
+| Agent Zero | 18.1 s | **8.9 s** | 221 → 31 s |
+
+Every chat was answered. Part of the size is the minute each chat fell in, and in a calm hour the two versions were equal: the gain is in the slow hours.
 
 ## 🔬 How it works
 
@@ -108,12 +104,12 @@ flowchart TD
     A([🤖 Your agent asks for a reply]) --> B[🔑 Pick the healthiest key<br/>least loaded, not resting]
     B --> C{{📡 What happens?}}
     C -->|✅ first word in time| OK([✨ Reply shown<br/>with the model and the time])
-    C -->|⏱ late| E[🏁 Race a backup key,<br/>then your next model]
+    C -->|⏱ late| E[🏁 Ask your next model<br/>or another key too]
     E --> OK
-    C -->|❌ 429| G[💤 Rest that key as long<br/>as the provider says]
+    C -->|❌ 429| G[💤 Rest that key as long as the<br/>provider says, 1 hour at most]
     G -.->|next key| B
     C -->|❌ 503 or far too slow| I[🔀 Next model of your list]
-    I --> J([🎯 The next reply starts on<br/>the model you picked again])
+    I --> J([🎯 Your model leads again<br/>when it answers well])
 
     style B fill:#10b981,color:#fff
     style OK fill:#10b981,color:#fff
@@ -130,16 +126,18 @@ flowchart TD
 |---|---|---|
 | Healthiest key per call, next key at once on a failure | ✅ | ✅ |
 | Provider's own retry timing; per-minute vs daily vs out of credit | ✅ | ✅ |
-| 82 providers learned from their own documentation (774 error shapes) | ✅ | ✅ |
-| Your fallback models as one pool: the model you picked, then your main model, then the list | ✅ KAME's own list | ✅ Hermes' list |
+| 76 providers studied in their own documentation (837 error shapes) | ✅ | ✅ |
+| Your fallback models: your main model leads while it answers well, then your list | ✅ KAME's own list | ✅ Hermes' list |
 | One live status line in plain words; click the chip for your models and the last replies | ✅ in the Calling LLM line | ✅ above the message box |
-| A late reply raced by the next model; the first to answer is shown | ✅ any provider | ✅ same provider |
+| A late reply raced by the next model; the first to answer is shown | ✅ | ✅ |
 | A busy or slow model skipped for a while, then tried first again | ✅ | ✅ |
 | Backup key raced for a slow first word; keys asked together when quota runs dry | ✅ | ✅ |
 | Continues an answer the provider cut mid-stream | ✅ | ✅ |
 | Tells the agent whether retrying an error will help | ✅ | ✅ |
 | A refusal no key can fix (a safety block) goes straight back; no key is rested for it | ✅ | ✅ |
 | Your provider's prompt cache stays on; a model that refuses it is remembered | ✅ | ✅ Hermes' own |
+| Your agent knows its keys: one line with each message and the read-only tool `kame_state` | ✅ | ✅ |
+| Fallback presets: your main model and its list saved under a name | ✅ | ✅ |
 | What KAME did over time: replies answered, replies saved from a provider error | ✅ | ✅ |
 | A main model that keeps failing no longer makes you wait: the next model answers at once while yours is asked beside it, and yours leads again the moment it answers | ✅ | ✅ |
 | Thoughts show live; a reply that stops mid-thought is asked again on another key, then on the next model (at most two extra requests, limit learned per model) | ✅ | ✅ |
@@ -160,32 +158,33 @@ flowchart TD
 
 **How do I rotate Gemini API keys / combine Gemini free tier quotas?** Create one key per
 Google Cloud project (quota is per project), paste them all, comma-separated. KAME uses them
-as one pool and rests each key exactly as long as Google says.
+as one pool and rests each key as long as Google says, never more than an hour.
 
 **How do I fix `429 RESOURCE_EXHAUSTED` or "quota exceeded" in my agent?** Install KAME with
 more than one key. A refused call moves to the next key at once, and the refused key comes
 back by itself when its quota does.
 
 **Can it fall back to another model automatically?** Yes — only to models *you* listed,
-never after part of the reply is on screen, and every new reply starts on the model you
-picked again.
+and your main model leads again as soon as it answers well.
 
 **Which providers?** Any your agent speaks to: Gemini, OpenAI, Anthropic, OpenRouter, Groq,
 Mistral, NVIDIA, DeepSeek, Cerebras, SambaNova, Cloudflare, local models and more. There is
 no provider allowlist — decisions are made on the evidence in each response.
 
-**Is it a proxy? Do my keys leave my machine?** No proxy. Keys never leave your machine and
-never appear in a log, an event or a panel — only a short fingerprint.
+**Is it a proxy? Do my keys leave my machine?** No proxy. Each key goes only to
+its own provider; logs, events and pages show a short fingerprint, never the key.
 
-**Does it burn my quota?** No. By default (*Balanced*) an extra request is sent only when a
-reply is stuck: clearly slower than usual, stopped mid-thought, or silent half-way. None while
-replies flow normally; the panel shows what was really spent.
+**Does it use more of my quota?** A little. An extra request leaves when a reply is stuck: slower
+than usual, stopped mid-thought, or silent half-way. On free keys with requests to spare today it
+may leave together with a model that is often very late. "Save requests" turns this off, and the
+page shows what was really spent.
 
 ## ⭐ Like it?
 
 KAME is free, MIT, and built by one person against real quotas that really run out. A ⭐
 on either port costs nothing and helps other people find it.
 
+<a id="license"></a>
 ## 📜 License
 
 MIT, both ports. See each repository's `LICENSE`. Release history:
@@ -197,7 +196,7 @@ MIT, both ports. See each repository's `LICENSE`. Release history:
 Built by [**KAME**](https://github.com/Kame696) · Discord `kame055856`
 
 <sub>Free API key rotation · API key load balancing · LLM key rotation · Gemini API key
-rotation · combine free tier quotas · 429 rate limit fix · RESOURCE_EXHAUSTED · automatic
+rotation · 429 rate limit fix · RESOURCE_EXHAUSTED · automatic
 model fallback · Agent Zero plugin · Hermes Agent plugin · multi-key LLM · AI agent
 reliability</sub>
 
