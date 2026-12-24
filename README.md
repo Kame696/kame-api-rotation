@@ -2,7 +2,7 @@
 
 <img src="assets/kame-cover.png" alt="KAME: API key rotation for AI agents" width="220" />
 
-# 🐢⚡ KAME: your AI agent keeps answering when a key hits its limit
+# 🐢⚡ KAME: free API key rotation for AI agents. When one key hits its limit, another answers
 
 ### Give it several API keys and models. When one is refused or slow, it uses another, by itself.
 
