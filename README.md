@@ -193,7 +193,7 @@ MIT, both ports. See each repository's `LICENSE`. Release history:
 
 <div align="center">
 
-Built by [**KAME**](https://github.com/Kame696) · Discord `kame055856`
+Built by [**KAME**](https://github.com/Kame696) · Discord [`kame055856`](https://discord.com/users/92623334981775360)
 
 <sub>Free API key rotation · API key load balancing · LLM key rotation · Gemini API key
 rotation · 429 rate limit fix · RESOURCE_EXHAUSTED · automatic
