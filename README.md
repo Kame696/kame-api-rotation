@@ -36,6 +36,12 @@
 - ✅ Several providers: your model leads, your list follows.
 - ➖ Not needed with one paid key that never hits a limit and no second model.
 
+## 🆚 Plain rotation swaps keys. KAME learns from the errors
+
+<p align="center"><img src="assets/kame-compare.png" alt="No rotation, plain round-robin and KAME, side by side. A key hits its limit: a healthy key answers and the other rests as long as the provider asks. Only one model ran out: the same key goes on with another model. The model is slow: KAME calls another model and the first to answer wins. Every key is at its limit: it waits for the first one back and goes on." width="75%" /></p>
+
+<sub>The ten projects were read on 2026-12-24, their pages and a code search. "None found" is what that showed, not a proof that none exists. Seen one? Tell me and I will correct it.</sub>
+
 <a id="agents"></a>
 ## 🤖 Made for you, and for your agent
 
@@ -187,7 +193,7 @@ on either port costs nothing and helps other people find it.
 <a id="license"></a>
 ## 📜 License
 
-MIT, both ports. See each repository's `LICENSE`. Release history:
+MIT: this page ([LICENSE](LICENSE)) and both ports. Release history:
 [Agent Zero](https://github.com/Kame696/kame-api-rotation-for-agent-zero/blob/main/CHANGELOG.md) ·
 [Hermes](https://github.com/Kame696/kame-api-rotation-for-hermes/blob/main/CHANGELOG.md)
 
