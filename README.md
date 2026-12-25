@@ -8,7 +8,7 @@
 
 [![Hermes port](https://img.shields.io/github/stars/Kame696/kame-api-rotation-for-hermes?label=Hermes%20port&style=social)](https://github.com/Kame696/kame-api-rotation-for-hermes)
 [![Agent Zero port](https://img.shields.io/github/stars/Kame696/kame-api-rotation-for-agent-zero?label=Agent%20Zero%20port&style=social)](https://github.com/Kame696/kame-api-rotation-for-agent-zero)
-[![Version](https://img.shields.io/badge/both_ports-1.9.1.6-blue.svg)](#pick)
+[![Version](https://img.shields.io/badge/both_ports-1.9.1.7-blue.svg)](#pick)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](#license)
 
 **Free · runs inside your agent · no proxy · no account · no telemetry**
@@ -84,7 +84,7 @@ Restart Hermes once. Then, where your provider's key already is (the Hermes dash
 </tr>
 </table>
 
-Both ports ship **1.9.1.6** and share one decision core (the same file in both), with one set of rules, defaults and timings.
+Both ports ship **1.9.1.7** and share one decision core (the same file in both), with one set of rules, defaults and timings.
 
 ## ⚡ Does it make a difference?
 
