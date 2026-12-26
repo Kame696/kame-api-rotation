@@ -26,16 +26,16 @@ An agent that installs it for someone should let the person type the keys: a key
 
 ## Facts
 
-- Version: 1.9.1.6 on both ports (2026-12-24). One decision core, the same file in both.
+- Version: 1.9.1.7 on both ports (2026-12-24). One decision core, the same file in both.
 - Providers: any the host supports. The documented errors of 76 providers were studied; decisions read the response, not the provider's name. Only Google was tested with real keys for this version; the others were checked against their documents.
 - The user's main model is asked first while it answers well; only models the user listed are used.
 - A refused key rests as long as the provider says, never more than an hour (adjustable). When every key rests, KAME waits for the first one back and says so.
 - A late reply is asked again on the next model or another key, and the first answer is shown. Those requests count in that key's quota; "Save requests" turns them off.
-- Measured on 2026-12-24 against version 1.9.1.5, in slow hours of Google, 12 chats a version, one PC, free keys: average wait for the model a step 39.0 to 13.6 s in Hermes, 18.1 to 8.9 s in Agent Zero. In a calm hour the two versions were equal.
+- Measured on 2026-12-24, version 1.9.1.6 against 1.9.1.5, in slow hours of Google, 12 chats a version, one PC, free keys: average wait for the model a step 39.0 to 13.6 s in Hermes, 18.1 to 8.9 s in Agent Zero. In a calm hour the two versions were equal.
 - Keys stay on the user's machine and go only to their own provider. Logs and pages carry fingerprints, not keys. The only request of its own: `/kame-keys add` checks a new Gemini key with Google.
 
 ## Docs
 
-- [Overview of both ports](https://github.com/Kame696/kame-api-rotation)
+- [The author, KAME](https://github.com/Kame696)
 - [Hermes changelog](https://github.com/Kame696/kame-api-rotation-for-hermes/blob/main/CHANGELOG.md)
 - [Agent Zero changelog](https://github.com/Kame696/kame-api-rotation-for-agent-zero/blob/main/CHANGELOG.md)
