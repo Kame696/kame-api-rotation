@@ -6,8 +6,6 @@
 
 [![Version](https://img.shields.io/badge/both_ports-1.9.1.7-blue.svg)](#pick)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![KAME for Hermes](https://img.shields.io/badge/KAME-for_Hermes-purple.svg)](https://github.com/Kame696/kame-api-rotation-for-hermes)
-[![KAME for Agent Zero](https://img.shields.io/badge/KAME-for_Agent_Zero-blue.svg)](https://github.com/Kame696/kame-api-rotation-for-agent-zero)
 
 </div>
 
@@ -18,12 +16,12 @@ An API key has a limit. When you reach it, or when the model is overloaded, your
 <a id="pick"></a>
 ## 🚪 Pick your agent
 
-| Your agent | Install | |
-|---|---|---|
-| **Hermes** | Hermes Market → Plugins → **API Rotation** | **[Open the page →](https://github.com/Kame696/kame-api-rotation-for-hermes)** |
-| **Agent Zero** | Plugins → Plugin Hub → **KAME** | **[Open the page →](https://github.com/Kame696/kame-api-rotation-for-agent-zero)** |
+| Your agent | Where to install it |
+|---|---|
+| **[Hermes →](https://github.com/Kame696/kame-api-rotation-for-hermes)** | Hermes Market → Plugins → **API Rotation** |
+| **[Agent Zero →](https://github.com/Kame696/kame-api-rotation-for-agent-zero)** | Plugins → Plugin Hub → **KAME** |
 
-Then put all your keys in your provider's key field, separated by commas, and restart the agent once. Both ports ship **1.9.1.7** and share one engine.
+Then put all your keys in your provider's key field, separated by commas, and restart the agent once. Both are at version **1.9.1.7** and share one engine.
 
 ## 🔬 How it works
 
