@@ -6,8 +6,8 @@
 
 [![Version](https://img.shields.io/badge/both_ports-1.9.1.7-blue.svg)](#pick)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Hermes port](https://img.shields.io/github/stars/Kame696/kame-api-rotation-for-hermes?label=Hermes&style=social)](https://github.com/Kame696/kame-api-rotation-for-hermes)
-[![Agent Zero port](https://img.shields.io/github/stars/Kame696/kame-api-rotation-for-agent-zero?label=Agent%20Zero&style=social)](https://github.com/Kame696/kame-api-rotation-for-agent-zero)
+[![KAME for Hermes](https://img.shields.io/badge/KAME-for_Hermes-purple.svg)](https://github.com/Kame696/kame-api-rotation-for-hermes)
+[![KAME for Agent Zero](https://img.shields.io/badge/KAME-for_Agent_Zero-blue.svg)](https://github.com/Kame696/kame-api-rotation-for-agent-zero)
 
 </div>
 
