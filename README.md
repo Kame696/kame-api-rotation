@@ -4,7 +4,7 @@
 
 ### A key hits its limit? Another answers. A model is slow? Another is asked too.
 
-[![Version](https://img.shields.io/badge/both_ports-1.9.1.8-blue.svg)](#pick)
+[![Version](https://img.shields.io/badge/both_ports-1.9.1.7-blue.svg)](#pick)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 </div>
@@ -21,7 +21,7 @@ An API key has a limit. When you reach it, or when the model is overloaded, your
 | **[Hermes →](https://github.com/Kame696/kame-api-rotation-for-hermes)** | Hermes Market → Plugins → **API Rotation** |
 | **[Agent Zero →](https://github.com/Kame696/kame-api-rotation-for-agent-zero)** | Plugins → Plugin Hub → **KAME** |
 
-Then put all your keys in your provider's key field, separated by commas, and restart the agent once. Both are at version **1.9.1.8** and share one engine.
+Then put all your keys in your provider's key field, separated by commas, and restart the agent once. Both are at version **1.9.1.7** and share one engine.
 
 ## 🔬 How it works
 
