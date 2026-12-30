@@ -26,7 +26,7 @@ An agent that installs it for someone should let the person type the keys: a key
 
 ## Facts
 
-- Version: 1.9.1.7 on both ports (2026-12-24). One decision core, the same file in both.
+- Version: 1.9.1.9 on both ports (2026-12-30). One decision core, the same file in both.
 - Providers: any the host supports. The documented errors of 76 providers were studied; decisions read the response, not the provider's name. Only Google was tested with real keys for this version; the others were checked against their documents.
 - The user's main model is asked first while it answers well; only models the user listed are used.
 - A refused key rests as long as the provider says, never more than an hour (adjustable). When every key rests, KAME waits for the first one back and says so.
